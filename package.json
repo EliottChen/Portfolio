@@ -12,6 +12,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource/courier-prime": "^5.3.1",
     "astro": "^7.5.2"
   }
 }
