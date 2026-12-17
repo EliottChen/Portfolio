@@ -1,0 +1,35 @@
+@import '@fontsource/courier-prime';
+@import '@fontsource/courier-prime/700.css';
+
+/* Global styles applied to every page that imports this file */
+:root {
+  --bg: #d7cbbd;
+  --text: #0e3101;
+  --accent: #7c5cff;
+}
+
+@font-face {
+  font-family: 'AA Typewriter';
+  src: url('../fonts/AA_typewriter.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  font-family: 'Courier Prime', 'Courier New', monospace
+}
+
+h1{
+    font-family: 'AA Typewriter','Courier New', Times, serif;
+}
