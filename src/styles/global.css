@@ -1,13 +1,11 @@
-@import '@fontsource/courier-prime';
 @import '@fontsource/courier-prime/700.css';
+@import '@fontsource/atkinson-hyperlegible/400.css';
+@import '@fontsource/atkinson-hyperlegible/700.css';
+@import './settings.css';
 
-/* Global styles applied to every page that imports this file */
-:root {
-  --bg: #d7cbbd;
-  --text: #0e3101;
-  --accent: #7c5cff;
-}
+/* Global styles applied to every page */
 
+/* Not used by default: set --font-title to 'AA Typewriter' to try it */
 @font-face {
   font-family: 'AA Typewriter';
   src: url('../fonts/AA_typewriter.ttf') format('truetype');
@@ -22,14 +20,62 @@
   padding: 0;
 }
 
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: system-ui, sans-serif;
-  line-height: 1.6;
-  font-family: 'Courier Prime', 'Courier New', monospace
+html {
+  scroll-padding-top: var(--sheet-gap);
 }
 
-h1{
-    font-family: 'AA Typewriter','Courier New', Times, serif;
+body,
+.ruled {
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(var(--desk-step) - 1px),
+      var(--desk-line) calc(var(--desk-step) - 1px) var(--desk-step)
+    )
+    var(--desk);
+}
+
+body {
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+/* Text placed straight on the ruled background: one text line per ruled line */
+.ruled {
+  line-height: var(--desk-step);
+}
+
+.container {
+  max-width: calc(var(--page-width) + 2 * var(--page-margin));
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+
+h1,
+h2 {
+  font-family: var(--font-title);
+  font-weight: 700;
+  overflow-wrap: break-word;
+}
+
+p {
+  max-width: 65ch;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }

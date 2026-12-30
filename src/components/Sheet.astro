@@ -1,0 +1,37 @@
+---
+// A large sheet of squared paper holding one section.
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<section class="sheet" id={id} data-section={id} aria-labelledby={`${id}-title`}>
+  <h2 id={`${id}-title`}>{title}</h2>
+  <slot />
+</section>
+
+<style>
+  .sheet {
+    /* Same hue as the paper, slightly darker and more saturated */
+    --grid: oklch(
+      from var(--paper) calc(l - var(--grid-darken)) calc(c + var(--grid-saturate)) h
+    );
+    min-width: 0;
+    padding: var(--sheet-padding);
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--grid) var(--grid-width), transparent var(--grid-width)),
+      linear-gradient(90deg, var(--grid) var(--grid-width), transparent var(--grid-width));
+    background-size: var(--grid-size) var(--grid-size);
+    box-shadow: var(--shadow-sheet);
+  }
+
+  h2 {
+    margin-bottom: 20px;
+    font-size: clamp(1.75rem, 1.5rem + 1vw, 2.125rem);
+    line-height: 1.3;
+  }
+</style>

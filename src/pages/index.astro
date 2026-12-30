@@ -1,6 +1,148 @@
 ---
-import '../styles/global.css';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PolaroidGrid from '../components/PolaroidGrid.astro';
+import Sheet from '../components/Sheet.astro';
+import { sections } from '../sections';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<h1>Eliott Chen</h1>
-Game Developper, tool programmer, tech artist
+<BaseLayout title="Eliott Chen, Gameplay Programmer" description="TODO: page description">
+  <header class="ruled">
+    <div class="container">
+      <nav aria-label="Main">
+        <ul role="list">
+          {
+            sections.map(({ id, menu }) => (
+              <li>
+                <a href={`#${id}`} data-section={id}>
+                  {menu}
+                </a>
+              </li>
+            ))
+          }
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="intro">
+        <h1>Eliott Chen</h1>
+        <p class="job">Gameplay Programmer</p>
+        <p>Game developer, tool programmer, tech artist.</p>
+        <ul class="links" role="list">
+          <!-- TODO: link to the resume -->
+          <li><a href="#TODO-resume">Resume</a></li>
+          <li><a href="https://github.com/EliottChen">GitHub</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container sheets">
+      {
+        sections.map(({ id, title }) => (
+          <Sheet id={id} title={title}>
+            <PolaroidGrid projects={projects.filter((project) => project.data.section === id)} />
+          </Sheet>
+        ))
+      }
+    </div>
+
+    <section class="contact ruled" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 id="contact-title">Contact</h2>
+        <p>TODO: one short sentence.</p>
+        <!-- TODO: email address -->
+        <p><a href="#TODO-email">TODO: email</a></p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  /* Heights in the header and contact areas are multiples of --desk-step,
+     so that text stays on the ruled lines. */
+  nav {
+    padding-top: var(--desk-step);
+  }
+
+  nav ul,
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 24px;
+    list-style: none;
+  }
+
+  nav ul {
+    column-gap: 12px;
+  }
+
+  nav a {
+    display: block;
+    padding-inline: 12px;
+    /* Transparent borders keep a gap between rows when the menu wraps */
+    border-block: 2px solid transparent;
+    line-height: calc(var(--desk-step) - 4px);
+    background: var(--paper, transparent) padding-box;
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+  }
+
+  .intro,
+  .contact .container {
+    /* Moves the text down, closer to the line below it */
+    position: relative;
+    top: 5px;
+  }
+
+  .intro {
+    padding-block: calc(2 * var(--desk-step)) var(--desk-step);
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 2rem + 1.5vw, 3rem);
+    line-height: calc(2 * var(--desk-step));
+  }
+
+  .job {
+    font-weight: 700;
+  }
+
+  .links a:hover {
+    background: var(--paper-yellow);
+  }
+
+  main {
+    /* Scattered polaroids must never create a horizontal scrollbar */
+    overflow-x: clip;
+  }
+
+  .sheets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sheet-gap);
+    padding-block: var(--sheet-gap) calc(2 * var(--sheet-gap));
+  }
+
+  @media (max-width: 800px) {
+    .sheets {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .contact {
+    padding-block: var(--desk-step) calc(3 * var(--desk-step));
+  }
+
+  .contact h2 {
+    font-size: 2rem;
+    line-height: calc(2 * var(--desk-step));
+  }
+</style>

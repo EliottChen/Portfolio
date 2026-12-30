@@ -1,0 +1,76 @@
+---
+// Lays polaroids out in a grid, and tidies them up when the grid scrolls into view.
+// The grid is the real layout: the scattered state is only a transform on top of it.
+import type { CollectionEntry } from 'astro:content';
+import Polaroid from './Polaroid.astro';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+
+const { projects } = Astro.props;
+---
+
+<ul class="polaroid-grid" role="list">
+  {
+    projects.map((project, index) => (
+      <li style={`--index: ${index}`}>
+        <Polaroid project={project} />
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .polaroid-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(0, var(--polaroid-width)));
+    gap: 24px;
+    list-style: none;
+  }
+
+  @media (max-width: 800px) {
+    .polaroid-grid {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 400px;
+    }
+  }
+
+  /* Fixed scattered positions, repeated every 4 polaroids */
+  li:nth-child(4n + 1) { --x: 70px; --y: 30px; --angle: -14deg; }
+  li:nth-child(4n + 2) { --x: -90px; --y: 50px; --angle: 18deg; }
+  li:nth-child(4n + 3) { --x: 110px; --y: -60px; --angle: 11deg; }
+  li:nth-child(4n + 4) { --x: -60px; --y: -40px; --angle: -23deg; }
+
+  /* Without JavaScript or with reduced motion, polaroids are simply tidy */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .polaroid-grid:not(.is-tidy) li {
+      transform: translate(
+          calc(var(--x) * var(--scatter-scale)),
+          calc(var(--y) * var(--scatter-scale))
+        )
+        rotate(var(--angle));
+    }
+
+    .polaroid-grid.is-tidy li {
+      transition: transform var(--tidy-duration) cubic-bezier(0.16, 1, 0.3, 1)
+        calc(var(--index) * var(--tidy-stagger));
+    }
+  }
+</style>
+
+<script>
+  // Tidy each grid once, when its top enters the upper 75% of the screen.
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-tidy');
+        observer.unobserve(entry.target);
+      }
+    },
+    { rootMargin: '0px 0px -25% 0px' },
+  );
+
+  document.querySelectorAll('.polaroid-grid').forEach((grid) => observer.observe(grid));
+</script>

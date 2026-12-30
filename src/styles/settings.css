@@ -1,0 +1,59 @@
+/* Every visual setting of the site lives here. */
+:root {
+  /* Fonts */
+  --font-title: 'Courier Prime', 'Courier New', monospace;
+  --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+
+  /* Text */
+  --ink: #1e212b;
+
+  /* Page background: ruled paper */
+  --desk: #fcfcfa;
+  --desk-line: #dbe6f0;
+  --desk-step: 32px;
+
+  /* Sticky-note paper colors */
+  --paper-yellow: #fff0a3;
+  --paper-pink: #ffd2df;
+  --paper-blue: #c9e8fb;
+  --paper-green: #cdeec6;
+
+  /* Grid settings, shared by every sheet */
+  --grid-size: 28px;
+  --grid-width: 1px;
+  --grid-darken: 0.07; /* Higher = darker lines */
+  --grid-saturate: 0.05; /* Higher = more vivid lines */
+
+  /* Polaroid */
+  --polaroid-frame: #fdfdfb;
+  --polaroid-width: 224px;
+  --polaroid-empty: #474554; /* Shown while a project has no image or video */
+  --shadow-sheet: 0 1px 2px rgb(30 33 43 / 0.1), 0 8px 24px rgb(30 33 43 / 0.1);
+  --shadow-polaroid: 0 1px 2px rgb(30 33 43 / 0.18), 0 6px 14px rgb(30 33 43 / 0.16);
+  --shadow-polaroid-lifted: 0 2px 4px rgb(30 33 43 / 0.16), 0 14px 28px rgb(30 33 43 / 0.24);
+
+  /* Tidy-up animation */
+  --tidy-duration: 700ms;
+  --tidy-stagger: 80ms; /* Delay between two polaroids */
+  --scatter-scale: 1; /* Multiplies the scattered offsets */
+
+  /* Layout */
+  --page-width: 1200px;
+  --page-margin: 40px;
+  --sheet-gap: 32px;
+  --sheet-padding: 32px;
+}
+
+@media (max-width: 800px) {
+  :root {
+    --page-margin: 16px;
+    --sheet-padding: 20px;
+    --scatter-scale: 0.3;
+  }
+}
+
+/* One paper color per section, used by its sheet and its menu entry */
+[data-section='projects'] { --paper: var(--paper-yellow); }
+[data-section='jams'] { --paper: var(--paper-pink); }
+[data-section='prototypes'] { --paper: var(--paper-blue); }
+[data-section='spare'] { --paper: var(--paper-green); }
