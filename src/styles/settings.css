@@ -3,6 +3,8 @@
   /* Fonts */
   --font-title: 'Courier Prime', 'Courier New', monospace;
   --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-caption: 'Patrick Hand', cursive; /* Optional captions of polaroids */
+  --caption-size: 1.375rem;
 
   /* Text */
   --ink: #1e212b;

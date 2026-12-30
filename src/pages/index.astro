@@ -5,6 +5,7 @@ import PolaroidGrid from '../components/PolaroidGrid.astro';
 import Sheet from '../components/Sheet.astro';
 import SiteNav from '../components/SiteNav.astro';
 import { sections } from '../sections';
+import {email} from '../variables';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
@@ -44,7 +45,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
         <h2 id="contact-title">Contact</h2>
         <p>TODO: one short sentence.</p>
         <!-- TODO: email address -->
-        <p><a href="#TODO-email">TODO: email</a></p>
+        <p><a href="#TODO-email">TODO: {email}</a></p>
       </div>
     </section>
   </main>

@@ -1,0 +1,1 @@
+export const email = 'placeholder.adress@me';

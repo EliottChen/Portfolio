@@ -15,6 +15,7 @@
     "@astrojs/markdown-satteri": "^0.5.1",
     "@fontsource/atkinson-hyperlegible": "^6.0.1",
     "@fontsource/courier-prime": "^5.3.1",
+    "@fontsource/patrick-hand": "^6.0.2",
     "astro": "^7.5.2"
   }
 }

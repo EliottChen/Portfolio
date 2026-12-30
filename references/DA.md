@@ -94,11 +94,12 @@ Les motifs sont faits en CSS, jamais avec des images de papier.
 | Usage | Police | Note |
 |---|---|---|
 | Titres | Courier Prime Bold | Machine à écrire, version propre |
-| Texte, menu, légendes | Atkinson Hyperlegible | Très lisible |
+| Texte, menu | Atkinson Hyperlegible | Très lisible |
+| Polaroïds : noms des jeux et légendes facultatives | Patrick Hand | Manuscrite mais lisible, 22px |
 
 - Texte courant : 18px, interligne 1.6, 65 caractères par ligne au maximum.
 - Titres francs, mais pas géants.
-- Polices hébergées avec le site, et réglables par deux variables CSS (`--font-title`, `--font-body`).
+- Polices hébergées avec le site, et réglables par trois variables CSS (`--font-title`, `--font-body`, `--font-caption`).
 - Un titre court peut être posé sur les carreaux. **Un paragraphe est toujours sur une zone unie.**
 
 ## 5. Page d'accueil
@@ -197,7 +198,7 @@ https://www.youtube.com/watch?v=VIDEO_ID
 **Objets**
 - Scotch, sous toutes ses formes
 - Trombones, punaises, tampons, taches de café, bords brûlés ou déchirés
-- Annotations manuscrites, flèches et croquis (Eliott en ajoutera peut-être plus tard, au cas par cas)
+- Annotations manuscrites, flèches et croquis (Eliott en ajoutera peut-être plus tard, au cas par cas). Seule exception : les noms des jeux et les légendes facultatives des polaroïds, en Patrick Hand (voir section 4)
 
 **Clichés de portfolio**
 - Titres géants condensés, portrait détouré sur un aplat de couleur

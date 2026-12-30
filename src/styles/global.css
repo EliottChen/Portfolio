@@ -1,6 +1,7 @@
 @import '@fontsource/courier-prime/700.css';
 @import '@fontsource/atkinson-hyperlegible/400.css';
 @import '@fontsource/atkinson-hyperlegible/700.css';
+@import '@fontsource/patrick-hand/400.css';
 @import './settings.css';
 
 /* Global styles applied to every page */
@@ -76,6 +77,12 @@ h2 {
 
 p {
   max-width: 65ch;
+}
+
+/* Handwritten captions of polaroids, on project pages */
+figcaption {
+  font-family: var(--font-caption);
+  font-size: var(--caption-size);
 }
 
 a {
