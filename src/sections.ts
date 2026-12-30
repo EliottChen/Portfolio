@@ -6,6 +6,7 @@ export const sections = [
   { id: 'jams', menu: 'Game Jams', title: 'Game Jams' },
   { id: 'spare', menu: 'TODO', title: 'Personal Projects' },
   { id: 'prototypes', menu: 'Prototypes', title: 'School Projects' },
+  { id: 'test', menu: 'test', title: 'test' },
 ] as const;
 
 export const sectionIds = sections.map((section) => section.id);

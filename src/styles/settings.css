@@ -19,6 +19,7 @@
   --paper-pink: #ffd2df;
   --paper-blue: #c9e8fb;
   --paper-green: #cdeec6;
+  --paper-purple: #f9bcfd;
 
   /* Grid settings, shared by every sheet */
   --grid-size: 28px;
@@ -64,3 +65,4 @@
 [data-section='jams'] { --paper: var(--paper-pink); }
 [data-section='prototypes'] { --paper: var(--paper-blue); }
 [data-section='spare'] { --paper: var(--paper-green); }
+[data-section='test'] { --paper: var(--paper-purple); }
