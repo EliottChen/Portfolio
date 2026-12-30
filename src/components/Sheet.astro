@@ -3,13 +3,15 @@
 interface Props {
   id: string;
   title: string;
+  // Use h1 when the sheet is the main content of the page
+  heading?: 'h1' | 'h2';
 }
 
-const { id, title } = Astro.props;
+const { id, title, heading: Heading = 'h2' } = Astro.props;
 ---
 
 <section class="sheet" id={id} data-section={id} aria-labelledby={`${id}-title`}>
-  <h2 id={`${id}-title`}>{title}</h2>
+  <Heading class="title" id={`${id}-title`}>{title}</Heading>
   <slot />
 </section>
 
@@ -29,7 +31,7 @@ const { id, title } = Astro.props;
     box-shadow: var(--shadow-sheet);
   }
 
-  h2 {
+  .title {
     margin-bottom: 20px;
     font-size: clamp(1.75rem, 1.5rem + 1vw, 2.125rem);
     line-height: 1.3;

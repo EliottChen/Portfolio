@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PolaroidGrid from '../components/PolaroidGrid.astro';
 import Sheet from '../components/Sheet.astro';
+import SiteNav from '../components/SiteNav.astro';
 import { sections } from '../sections';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
@@ -11,20 +12,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 <BaseLayout title="Eliott Chen, Gameplay Programmer" description="TODO: page description">
   <header class="ruled">
     <div class="container">
-      <nav aria-label="Main">
-        <ul role="list">
-          {
-            sections.map(({ id, menu }) => (
-              <li>
-                <a href={`#${id}`} data-section={id}>
-                  {menu}
-                </a>
-              </li>
-            ))
-          }
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
+      <SiteNav />
 
       <div class="intro">
         <h1>Eliott Chen</h1>
@@ -65,34 +53,11 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 <style>
   /* Heights in the header and contact areas are multiples of --desk-step,
      so that text stays on the ruled lines. */
-  nav {
-    padding-top: var(--desk-step);
-  }
-
-  nav ul,
   .links {
     display: flex;
     flex-wrap: wrap;
     column-gap: 24px;
     list-style: none;
-  }
-
-  nav ul {
-    column-gap: 12px;
-  }
-
-  nav a {
-    display: block;
-    padding-inline: 12px;
-    /* Transparent borders keep a gap between rows when the menu wraps */
-    border-block: 2px solid transparent;
-    line-height: calc(var(--desk-step) - 4px);
-    background: var(--paper, transparent) padding-box;
-    text-decoration: none;
-  }
-
-  nav a:hover {
-    text-decoration: underline;
   }
 
   .intro,

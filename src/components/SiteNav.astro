@@ -1,0 +1,46 @@
+---
+// Main menu, shared by every page. Links go back to the home page sections.
+import { sections } from '../sections';
+---
+
+<nav aria-label="Main">
+  <ul role="list">
+    {
+      sections.map(({ id, menu }) => (
+        <li>
+          <a href={`/#${id}`} data-section={id}>
+            {menu}
+          </a>
+        </li>
+      ))
+    }
+    <li><a href="/#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<style>
+  nav {
+    padding-top: var(--desk-step);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 12px;
+    list-style: none;
+  }
+
+  a {
+    display: block;
+    padding-inline: 12px;
+    /* Transparent borders keep a gap between rows when the menu wraps */
+    border-block: 2px solid transparent;
+    line-height: calc(var(--desk-step) - 4px);
+    background: var(--paper, transparent) padding-box;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+</style>

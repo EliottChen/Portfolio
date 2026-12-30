@@ -16,6 +16,18 @@ const projects = defineCollection({
       poster: image().optional(),
       // Short muted mp4 loop stored in public/, e.g. /videos/my-game.mp4
       video: z.string().optional(),
+
+      // Project page only. Every field is optional: empty ones are not displayed.
+      // YouTube video id (the part after "v="), shown instead of the mp4
+      youtube: z
+        .string()
+        .regex(/^[\w-]{11}$/, 'Use the 11-character video id, not the full URL')
+        .optional(),
+      role: z.string().optional(),
+      engine: z.string().optional(),
+      duration: z.string().optional(),
+      team: z.string().optional(),
+      links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
     }),
 });
 
