@@ -1,9 +1,17 @@
 ---
 // Main menu, shared by every page. Links go back to the home page sections.
 import { sections } from '../sections';
+
+interface Props {
+  // Adds a link back to the project list, used on project pages
+  backLink?: boolean;
+}
+
+const { backLink = false } = Astro.props;
 ---
 
 <nav aria-label="Main">
+  {backLink && <a class="back" href="/#projects">← All projects</a>}
   <ul role="list">
     {
       sections.map(({ id, menu }) => (
@@ -20,6 +28,10 @@ import { sections } from '../sections';
 
 <style>
   nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 32px;
     padding-top: var(--desk-step);
   }
 
@@ -30,7 +42,7 @@ import { sections } from '../sections';
     list-style: none;
   }
 
-  a {
+  li a {
     display: block;
     padding-inline: 12px;
     /* Transparent borders keep a gap between rows when the menu wraps */
@@ -40,7 +52,12 @@ import { sections } from '../sections';
     text-decoration: none;
   }
 
-  a:hover {
+  .back {
+    font-weight: 700;
+    line-height: var(--desk-step);
+  }
+
+  li a:hover {
     text-decoration: underline;
   }
 </style>

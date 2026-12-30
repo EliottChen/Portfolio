@@ -1,0 +1,90 @@
+---
+// Squared card at the top of a project page: name, summary and key facts.
+// Heights are multiples of --grid-size, so that separators fall on the grid lines.
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { title, summary, year, duration, engine, role } = Astro.props.project.data;
+
+const facts = [
+  { label: 'Year', value: year },
+  { label: 'Duration', value: duration },
+  { label: 'Engine', value: engine },
+  { label: 'Role', value: role },
+].filter((fact) => fact.value);
+---
+
+<div class="card squared">
+  <h1>{title}</h1>
+  {summary && <p>{summary}</p>}
+  {
+    facts.length > 0 && (
+      <dl>
+        {facts.map(({ label, value }) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    )
+  }
+</div>
+
+<style>
+  .card {
+    --row: var(--grid-size);
+    padding: calc(1.5 * var(--row)) calc(1.5 * var(--row)) var(--row);
+    line-height: var(--row);
+    box-shadow: var(--shadow-sheet);
+  }
+
+  h1 {
+    margin-bottom: calc(0.5 * var(--row));
+    font-size: clamp(2.25rem, 1rem + 6vw, 3.75rem);
+    line-height: calc(2 * var(--row));
+    overflow-wrap: anywhere;
+  }
+
+  p {
+    margin-bottom: var(--row);
+    font-size: 1.25rem;
+  }
+
+  dl > div {
+    --line-width: 1px;
+    display: flex;
+    gap: 16px;
+    /* One empty row, then the text sits on the next line */
+    padding-top: calc(var(--row) - var(--line-width));
+    border-top: var(--line-width) solid rgb(30 33 43 / 0.35);
+  }
+
+  dl > div:first-child {
+    --line-width: 2px;
+    border-color: var(--ink);
+  }
+
+  dt {
+    flex: 0 0 120px;
+  }
+
+  dd {
+    min-width: 0;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 800px) {
+    .card {
+      padding-inline: var(--row);
+    }
+
+    dt {
+      flex-basis: 84px;
+    }
+  }
+</style>

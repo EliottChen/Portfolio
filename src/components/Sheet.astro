@@ -3,35 +3,24 @@
 interface Props {
   id: string;
   title: string;
-  // Use h1 when the sheet is the main content of the page
-  heading?: 'h1' | 'h2';
 }
 
-const { id, title, heading: Heading = 'h2' } = Astro.props;
+const { id, title } = Astro.props;
 ---
 
-<section class="sheet" id={id} data-section={id} aria-labelledby={`${id}-title`}>
-  <Heading class="title" id={`${id}-title`}>{title}</Heading>
+<section class="sheet squared" id={id} data-section={id} aria-labelledby={`${id}-title`}>
+  <h2 id={`${id}-title`}>{title}</h2>
   <slot />
 </section>
 
 <style>
   .sheet {
-    /* Same hue as the paper, slightly darker and more saturated */
-    --grid: oklch(
-      from var(--paper) calc(l - var(--grid-darken)) calc(c + var(--grid-saturate)) h
-    );
     min-width: 0;
     padding: var(--sheet-padding);
-    background-color: var(--paper);
-    background-image:
-      linear-gradient(var(--grid) var(--grid-width), transparent var(--grid-width)),
-      linear-gradient(90deg, var(--grid) var(--grid-width), transparent var(--grid-width));
-    background-size: var(--grid-size) var(--grid-size);
     box-shadow: var(--shadow-sheet);
   }
 
-  .title {
+  h2 {
     margin-bottom: 20px;
     font-size: clamp(1.75rem, 1.5rem + 1vw, 2.125rem);
     line-height: 1.3;

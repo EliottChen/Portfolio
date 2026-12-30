@@ -47,6 +47,20 @@ body {
   line-height: var(--desk-step);
 }
 
+/* Squared paper, in the color given by --paper */
+.squared,
+.content h2 {
+  /* Same hue as the paper, slightly darker and more saturated */
+  --grid: oklch(
+    from var(--paper) calc(l - var(--grid-darken)) calc(c + var(--grid-saturate)) h
+  );
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) var(--grid-width), transparent var(--grid-width)),
+    linear-gradient(90deg, var(--grid) var(--grid-width), transparent var(--grid-width));
+  background-size: var(--grid-size) var(--grid-size);
+}
+
 .container {
   max-width: calc(var(--page-width) + 2 * var(--page-margin));
   margin-inline: auto;

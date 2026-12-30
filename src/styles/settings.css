@@ -32,6 +32,11 @@
   --shadow-polaroid: 0 1px 2px rgb(30 33 43 / 0.18), 0 6px 14px rgb(30 33 43 / 0.16);
   --shadow-polaroid-lifted: 0 2px 4px rgb(30 33 43 / 0.16), 0 14px 28px rgb(30 33 43 / 0.24);
 
+  /* Project pages */
+  --content-sheet: #ffffff;
+  --code-background: #eef1f5;
+  --shadow-label: 0 1px 2px rgb(30 33 43 / 0.14), 0 4px 10px rgb(30 33 43 / 0.16);
+
   /* Tidy-up animation */
   --tidy-duration: 700ms;
   --tidy-stagger: 80ms; /* Delay between two polaroids */

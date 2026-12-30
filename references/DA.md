@@ -130,14 +130,67 @@ Contraintes :
 - Sans JavaScript ou avec `prefers-reduced-motion`, la grille s'affiche directement rangée. Avec `prefers-reduced-motion`, les vidéos restent sur leur image fixe.
 - Sur mobile : une colonne, décalages réduits, aucun débordement horizontal.
 
-## 7. Pages projet : sobres
+## 7. Pages projet
 
-- Une seule feuille, de la couleur de la section du projet.
-- Vidéo en tête (lecteur YouTube possible ici).
-- Bloc d'informations court : rôle, moteur, durée, taille d'équipe, liens.
-- Texte en markdown, sur une zone unie de la même couleur que la feuille, sans carreaux derrière.
-- Aucune animation de vrac, aucun décor.
-- Images, code, listes et citations du markdown doivent être stylés, car les pages seront remplies à la main.
+Sobres, sur le même fond ligné que l'accueil. Aucune animation de vrac.
+
+### En-tête
+
+- **Fiche** quadrillée à gauche : nom du projet, phrase de résumé, année, durée, moteur, rôle.
+- **Polaroïd** à droite : image ou courte boucle vidéo, légende facultative, incliné de 1°. Avec une vidéo, `cover` est sa première image : elle s'affiche pendant le chargement, puis la boucle démarre, muette. Avec `prefers-reduced-motion`, l'image reste seule.
+- Les séparateurs de la fiche tombent sur les lignes du quadrillage, et aucun carreau ne coupe les infos en leur milieu.
+- La couleur de la fiche se choisit projet par projet. **Par défaut : jaune.** Ce choix remplace la couleur de la section.
+
+### Contenu
+
+- Une grande feuille blanche unie, sans carreaux, sous l'en-tête.
+- Des sections libres (Overview, What I did, Trailer, What I learned...), dont chaque titre (`##`) est posé sur une étiquette quadrillée de la couleur de la fiche, avec une ombre portée légère : `0 1px 2px rgb(30 33 43 / 0.14), 0 4px 10px rgb(30 33 43 / 0.16)`.
+- **Images et vidéos mp4** : toujours dans un polaroïd droit, avec une légende facultative sur le menton de la photo. Seules, à côté d'un texte ou par deux.
+- **Vidéos YouTube** : lecteur 16:9 en pleine largeur, **sans polaroïd**.
+- Sur mobile, tout passe sur une colonne.
+
+### Écriture en markdown
+
+```md
+---
+title: Haunt Out
+section: projects
+summary: One sentence that sums up the game.
+year: TODO
+duration: TODO
+engine: TODO
+role: TODO
+paper: yellow # yellow | pink | blue | green, defaults to yellow
+cover: ./cover.png # still image, or first frame of coverVideo
+coverVideo: /videos/haunt-out.mp4 # optional loop, stored in public/videos/
+coverCaption: Optional caption
+---
+
+## What I did
+
+![Alt text](./feature.png "Caption shown on the polaroid")
+
+:::split
+### First feature
+
+The problem I had to solve.
+
+How I solved it.
+
+![Alt text](/videos/feature.mp4 "Same syntax for a video loop")
+:::
+
+https://www.youtube.com/watch?v=VIDEO_ID
+```
+
+- Une image ou un mp4 devient automatiquement un polaroïd, et le texte entre guillemets devient la légende.
+- **`:::split` met un texte et un média côte à côte.** L'ordre d'écriture décide du côté : texte puis média = texte à gauche ; média puis texte = média à gauche. Un seul média par bloc. Sur mobile, les éléments s'empilent dans l'ordre d'écriture.
+- Hors d'un bloc `:::split`, tout s'affiche en pleine largeur, de haut en bas.
+- Deux médias dans le même paragraphe s'affichent côte à côte.
+- Un lien YouTube seul sur sa ligne devient un lecteur.
+- Les images sont rangées à côté du fichier markdown. Les mp4 vont dans `public/videos/` et s'écrivent `/videos/nom.mp4`, car Astro traiterait un chemin relatif comme une image à optimiser.
+- Mise en œuvre conseillée : garder des fichiers `.md` (compatibles avec Obsidian), avec `remark-directive` et un petit plugin remark commenté. Vérifier d'abord dans la documentation que la version d'Astro installée le permet, sinon proposer l'équivalent le plus simple.
+- Le code, les listes et les citations du markdown doivent aussi être stylés.
 
 ## 8. Interdits
 
@@ -162,10 +215,9 @@ Contraintes :
 - Construire l'esthétique et les gabarits uniquement. **Ne pas rédiger le contenu** : utiliser des textes provisoires clairement marqués `TODO`.
 - Ajouter un projet doit revenir à créer un fichier markdown, sans toucher au code. Sa section, sa vidéo et son image viennent de l'en-tête du fichier.
 - CSS et JavaScript simples, sans framework d'interface ni bibliothèque d'animation. Eliott veut comprendre et maintenir le code.
-- Composants attendus : `Sheet` (feuille de section), `Polaroid`, `PolaroidGrid` (grille et animation), gabarit de page projet.
+- Composants attendus : `Sheet` (feuille de section), `Polaroid`, `PolaroidGrid` (grille et animation), `ProjectCard` (fiche d'infos), `YouTube`, gabarit de page projet.
 - Commentaires de code en anglais.
-- Le projet doit fonctionner sous Windows, macOS et Linux. 
-- Le site doit être aussi lisible sur mobile, si il y a des rubriques qui sont à la même hauteur alors sur la version mobile ils sont juste ordonnés l'un après l'autre à la verticale.
+- Le projet doit fonctionner sous Windows, macOS et Linux.
 - Avancer par étapes, en montrant le résultat à chaque fois : 1) couleurs, fond et feuilles, 2) polaroïds rangés, 3) animation, 4) page projet, 5) mobile et accessibilité.
 
 ## 10. C'est réussi si

@@ -1,21 +1,18 @@
 ---
 // A project shown as a polaroid. The whole card is a link to the project page.
-import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import Photo from './Photo.astro';
 
 interface Props {
   project: CollectionEntry<'projects'>;
 }
 
 const { project } = Astro.props;
-const { title, poster, video } = project.data;
+const { title, cover, coverVideo } = project.data;
 ---
 
 <a class="polaroid" href={`/projects/${project.id}/`}>
-  <div class="photo">
-    {poster && <Image src={poster} alt="" width={640} />}
-    {video && <video src={video} muted loop playsinline preload="none" aria-hidden="true" />}
-  </div>
+  <Photo cover={cover} video={coverVideo} alt="" width={640} />
   <h3>{title}</h3>
 </a>
 
@@ -37,22 +34,6 @@ const { title, poster, video } = project.data;
     box-shadow: var(--shadow-polaroid-lifted);
   }
 
-  .photo {
-    position: relative;
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    background: var(--polaroid-empty);
-  }
-
-  /* The video sits on top of the still image, and is transparent until it plays */
-  .photo > :global(*) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
   h3 {
     padding: 8px 0 12px;
     font-size: 1.125rem;
@@ -67,25 +48,3 @@ const { title, poster, video } = project.data;
     }
   }
 </style>
-
-<script>
-  // Play each video only while its polaroid is on screen.
-  // With reduced motion, the still image stays.
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        const video = entry.target as HTMLVideoElement;
-        if (entry.isIntersecting) {
-          // play() is rejected if the browser blocks it: the still image stays
-          video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
-      }
-    });
-
-    document
-      .querySelectorAll<HTMLVideoElement>('.polaroid video')
-      .forEach((video) => observer.observe(video));
-  }
-</script>

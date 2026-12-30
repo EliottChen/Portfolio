@@ -1,8 +1,9 @@
 ---
 // Project page: one is generated for each markdown file in src/content/projects.
-import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
-import Sheet from '../../components/Sheet.astro';
+import Photo from '../../components/Photo.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import ProjectContent from '../../components/ProjectContent.astro';
 import SiteNav from '../../components/SiteNav.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
@@ -12,206 +13,80 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const { title, section, poster, video, youtube, role, engine, duration, team, links } =
-  project.data;
+const { title, summary, paper, cover, coverVideo, coverCaption } = project.data;
 const { Content } = await render(project);
-
-const facts = [
-  { label: 'Role', value: role },
-  { label: 'Engine', value: engine },
-  { label: 'Duration', value: duration },
-  { label: 'Team', value: team },
-].filter((fact) => fact.value);
 ---
 
-<BaseLayout title={`${title} | Eliott Chen`} description={`${title}, a game project by Eliott Chen`}>
-  <header class="ruled">
-    <div class="container">
-      <SiteNav />
-    </div>
-  </header>
+<BaseLayout
+  title={`${title} | Eliott Chen`}
+  description={summary ?? `${title}, a game project by Eliott Chen`}
+>
+  <div class="container page">
+    <SiteNav backLink />
 
-  <main class="container">
-    <Sheet id={section} title={title} heading="h1">
-      <div class="media">
-        {
-          youtube ? (
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${youtube}`}
-              title={`${title} video`}
-              loading="lazy"
-              allow="encrypted-media; picture-in-picture; fullscreen"
-              allowfullscreen
-              referrerpolicy="strict-origin-when-cross-origin"
-            />
-          ) : video ? (
-            <video
-              src={video}
-              poster={poster?.src}
-              controls
-              muted
-              loop
-              playsinline
-              preload="metadata"
-              aria-label={`${title} video`}
-            />
-          ) : (
-            poster && <Image src={poster} alt={`${title} screenshot`} width={1280} />
-          )
-        }
+    <main style={`--paper: var(--paper-${paper})`}>
+      <div class="top">
+        <ProjectCard project={project} />
+        <figure>
+          <Photo cover={cover} video={coverVideo} alt={`${title} cover`} width={960} />
+          {coverCaption && <figcaption>{coverCaption}</figcaption>}
+        </figure>
       </div>
 
-      <div class="text">
-        {
-          facts.length > 0 && (
-            <dl class="facts">
-              {facts.map(({ label, value }) => (
-                <div>
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
-          )
-        }
-        {
-          links.length > 0 && (
-            <ul class="links" role="list">
-              {links.map(({ label, url }) => (
-                <li>
-                  <a href={url}>{label}</a>
-                </li>
-              ))}
-            </ul>
-          )
-        }
-        <div class="prose">
-          <Content />
-        </div>
-      </div>
-    </Sheet>
-  </main>
+      <ProjectContent>
+        <Content />
+      </ProjectContent>
+    </main>
+  </div>
 </BaseLayout>
 
 <style>
-  main {
-    --page-width: 900px;
-    padding-block: var(--desk-step) calc(3 * var(--desk-step));
+  .page {
+    --page-width: 1120px;
+    padding-bottom: 96px;
+    overflow-x: clip;
   }
 
-  .media {
-    aspect-ratio: 16 / 9;
-    background: var(--polaroid-empty);
-  }
-
-  .media > :global(*) {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border: 0;
-    object-fit: contain;
-  }
-
-  /* Plain area without squares, so that the text stays easy to read */
-  .text {
-    margin-top: var(--sheet-padding);
-    padding: var(--sheet-padding);
-    background: var(--paper);
-  }
-
-  .facts {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 16px 24px;
-  }
-
-  dt {
-    font-weight: 700;
-  }
-
-  .links {
+  main,
+  .top {
     display: flex;
+    gap: 56px;
+  }
+
+  main {
+    flex-direction: column;
+    margin-top: 56px;
+  }
+
+  .top {
     flex-wrap: wrap;
-    gap: 8px 24px;
-    margin-top: 16px;
-    list-style: none;
+    align-items: center;
+    gap: 48px;
   }
 
-  .facts + .prose,
-  .links + .prose {
-    margin-top: 24px;
-    padding-top: 24px;
-    border-top: 1px solid var(--ink);
+  .top > :global(.card) {
+    flex: 1 1 520px;
+    min-width: 0;
   }
 
-  /* Markdown content. :global is needed because Astro generates these tags. */
-  .prose {
-    overflow-wrap: break-word;
-  }
-
-  .prose > :global(* + *) {
-    margin-top: 1.25rem;
-  }
-
-  .prose :global(:is(h2, h3, h4)) {
-    font-family: var(--font-title);
-    line-height: 1.3;
-  }
-
-  .prose > :global(* + :is(h2, h3, h4)) {
-    margin-top: 2.5rem;
-  }
-
-  .prose :global(h2) {
-    font-size: 1.625rem;
-  }
-
-  .prose :global(h3) {
-    font-size: 1.3rem;
-  }
-
-  .prose :global(h4) {
-    font-size: 1.125rem;
-  }
-
-  .prose :global(:is(ul, ol)) {
-    max-width: 65ch;
-    padding-left: 1.5rem;
-  }
-
-  .prose :global(li + li) {
-    margin-top: 0.4rem;
-  }
-
-  .prose :global(blockquote) {
-    padding-left: 1rem;
-    border-left: 3px solid var(--ink);
-  }
-
-  .prose :global(img) {
-    display: block;
-    max-width: 100%;
-    height: auto;
-  }
-
-  .prose :global(:is(code, pre)) {
-    font-family: ui-monospace, Menlo, Consolas, monospace;
-    font-size: 0.95rem;
-  }
-
-  .prose :global(:not(pre) > code) {
-    padding: 0.1em 0.3em;
+  figure {
+    --photo-ratio: 1;
+    flex: 1 1 380px;
+    min-width: 0;
+    max-width: 480px;
+    margin-inline: auto;
+    padding: 18px 18px 56px;
     background: var(--polaroid-frame);
+    box-shadow: var(--shadow-polaroid);
+    rotate: 1deg;
   }
 
-  .prose :global(pre) {
-    padding: 16px;
-    overflow-x: auto;
-    line-height: 1.5;
+  figure:has(figcaption) {
+    padding-bottom: 0;
   }
 
-  .prose :global(hr) {
-    border: 0;
-    border-top: 1px solid var(--ink);
+  figcaption {
+    padding: 18px 4px 24px;
+    line-height: 28px;
   }
 </style>

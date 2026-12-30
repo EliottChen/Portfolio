@@ -2,16 +2,15 @@
 title: "TODO: Project 2"
 section: projects
 order: 2
-# poster: ./my-game.jpg
-# video: /videos/my-game.mp4
-# youtube: 11-character video id
-role: "TODO"
-engine: "TODO"
-duration: "TODO"
-team: "TODO"
-# links:
-#   - label: Play on itch.io
-#     url: https://example.com
+summary: "TODO: one sentence that sums up the game."
+year: TODO
+duration: TODO
+engine: TODO
+role: TODO
+paper: yellow # yellow | pink | blue | green
+# cover: ./cover.png
+# coverVideo: /videos/my-game.mp4
+# coverCaption: Optional caption
 ---
 
 TODO: project description.
