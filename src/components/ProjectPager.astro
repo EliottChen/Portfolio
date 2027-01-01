@@ -1,0 +1,100 @@
+---
+// Triangles leading to the previous and next projects, fixed on the screen edges.
+// Each one takes the paper color of the section it leads to.
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  // Left out on the first and last projects
+  previous?: CollectionEntry<'projects'>;
+  next?: CollectionEntry<'projects'>;
+}
+
+const { previous, next } = Astro.props;
+
+const links = [
+  { project: previous, rel: 'prev', label: 'Previous project', points: '23,1 23,71 1,36' },
+  { project: next, rel: 'next', label: 'Next project', points: '1,1 1,71 23,36' },
+];
+---
+
+<nav aria-label="Projects">
+  {
+    links.map(
+      ({ project, rel, label, points }) =>
+        project && (
+          <a
+            href={`/projects/${project.id}`}
+            rel={rel}
+            class={rel}
+            data-section={project.data.section}
+            aria-label={`${label}: ${project.data.title}`}
+            title={project.data.title}
+          >
+            <svg viewBox="0 0 24 72" aria-hidden="true">
+              <polygon points={points} />
+            </svg>
+          </a>
+        ),
+    )
+  }
+</nav>
+
+<style>
+  a {
+    /* Keeps the triangle inside the page margin on wide screens */
+    --edge: 8px;
+    position: fixed;
+    z-index: 10;
+    top: 50%;
+    translate: 0 -50%;
+  }
+
+  .prev {
+    left: var(--edge);
+  }
+
+  .next {
+    right: var(--edge);
+  }
+
+  svg {
+    display: block;
+    width: clamp(24px, 2.5vw, 40px);
+    overflow: visible;
+    filter: drop-shadow(0 2px 3px rgb(30 33 43 / 0.2));
+  }
+
+  polygon {
+    fill: var(--paper);
+    stroke: var(--ink);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+
+  a:hover polygon {
+    fill: var(--ink);
+  }
+
+  /* Side by side at the bottom center of the screen */
+  @media (max-width: 800px) {
+    a {
+      --half-gap: 64px;
+      top: auto;
+      bottom: 32px;
+      translate: none;
+    }
+
+    /* The paddings enlarge the touch areas, without moving the triangles */
+    .prev {
+      left: auto;
+      right: calc(50% + var(--half-gap));
+      padding-left: 20px;
+    }
+
+    .next {
+      right: auto;
+      left: calc(50% + var(--half-gap));
+      padding-right: 20px;
+    }
+  }
+</style>

@@ -1,18 +1,23 @@
 ---
 // Project page: one is generated for each markdown file in src/content/projects.
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import Photo from '../../components/Photo.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import ProjectContent from '../../components/ProjectContent.astro';
+import ProjectPager from '../../components/ProjectPager.astro';
 import SiteNav from '../../components/SiteNav.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSortedProjects } from '../../projects';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects');
-  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+  const projects = await getSortedProjects();
+  return projects.map((project, index) => ({
+    params: { id: project.id },
+    props: { project, previous: projects[index - 1], next: projects[index + 1] },
+  }));
 }
 
-const { project } = Astro.props;
+const { project, previous, next } = Astro.props;
 const { title, summary, paper, cover, coverVideo, coverCaption } = project.data;
 const { Content } = await render(project);
 ---
@@ -38,6 +43,8 @@ const { Content } = await render(project);
       </ProjectContent>
     </main>
   </div>
+
+  <ProjectPager previous={previous} next={next} />
 </BaseLayout>
 
 <style>
@@ -45,6 +52,13 @@ const { Content } = await render(project);
     --page-width: 1120px;
     padding-bottom: 96px;
     overflow-x: clip;
+  }
+
+  /* Space above the menu, to make "All projects" easier to tap */
+  @media (max-width: 800px) {
+    .page {
+      padding-top: 40px;
+    }
   }
 
   main,
