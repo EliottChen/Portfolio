@@ -3,8 +3,14 @@ import { satteri } from '@astrojs/markdown-satteri';
 import { defineConfig } from 'astro/config';
 import { projectMedia, splitBlocks } from './src/markdown/plugins.mjs';
 
+// GitHub Pages serves the site at https://eliottchen.github.io/Portfolio/
+// With a custom domain, set base to '/'
+const base = '/Portfolio';
+
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://eliottchen.github.io',
+  base,
   markdown: {
     // Light code blocks, to match the paper look
     shikiConfig: { theme: 'github-light' },
@@ -14,7 +20,7 @@ export default defineConfig({
     processor: satteri({
       features: { directive: { container: true, leaf: false, text: false } },
       // Order matters: splitBlocks looks for the polaroids made by projectMedia
-      mdastPlugins: [projectMedia, splitBlocks],
+      mdastPlugins: [projectMedia(base), splitBlocks],
     }),
   },
 });

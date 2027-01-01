@@ -2,6 +2,7 @@
 // The picture of a polaroid: a still image, with an optional video loop on top.
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
+import { withBase } from '../url';
 
 interface Props {
   cover?: ImageMetadata;
@@ -15,7 +16,7 @@ const { cover, video, alt, width } = Astro.props;
 
 <div class="photo">
   {cover && <Image src={cover} alt={alt} width={width} />}
-  {video && <video src={video} muted loop playsinline preload="none" aria-hidden="true" />}
+  {video && <video src={withBase(video)} muted loop playsinline preload="none" aria-hidden="true" />}
 </div>
 
 <style>

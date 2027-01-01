@@ -1,6 +1,7 @@
 ---
 // A project shown as a polaroid. The whole card is a link to the project page.
 import type { CollectionEntry } from 'astro:content';
+import { withBase } from '../url';
 import Photo from './Photo.astro';
 
 interface Props {
@@ -11,7 +12,7 @@ const { project } = Astro.props;
 const { title, cover, coverVideo } = project.data;
 ---
 
-<a class="polaroid" href={`/projects/${project.id}/`}>
+<a class="polaroid" href={withBase(`/projects/${project.id}/`)}>
   <Photo cover={cover} video={coverVideo} alt="" width={640} />
   <h3>{title}</h3>
 </a>

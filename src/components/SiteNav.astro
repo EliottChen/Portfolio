@@ -1,6 +1,7 @@
 ---
 // Main menu, shared by every page. Links go back to the home page sections.
 import { sections } from '../sections';
+import { withBase } from '../url';
 
 interface Props {
   // Adds a link back to the project list, used on project pages
@@ -11,18 +12,18 @@ const { backLink = false } = Astro.props;
 ---
 
 <nav aria-label="Main">
-  {backLink && <a class="back" href={`/#${sections[0].id}`}>← All projects</a>}
+  {backLink && <a class="back" href={withBase(`/#${sections[0].id}`)}>← All projects</a>}
   <ul role="list">
     {
       sections.map(({ id, menu }) => (
         <li>
-          <a href={`/#${id}`} data-section={id}>
+          <a href={withBase(`/#${id}`)} data-section={id}>
             {menu}
           </a>
         </li>
       ))
     }
-    <li><a href="/#contact">Contact</a></li>
+    <li><a href={withBase('/#contact')}>Contact</a></li>
   </ul>
 </nav>
 

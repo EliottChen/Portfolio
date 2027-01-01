@@ -15,7 +15,7 @@ const isPolaroid = (node) => node.data?.hName === 'figure';
 const isBlank = (node) => node.type === 'break' || (node.type === 'text' && !node.value.trim());
 
 // ![Alt text](file "Caption") -> polaroid holding an image or a video loop
-function polaroid({ url, alt, title }) {
+function polaroid({ url, alt, title }, base) {
   let media = { type: 'image', url, alt };
 
   if (/\.mp4$/i.test(url)) {
@@ -24,7 +24,7 @@ function polaroid({ url, alt, title }) {
     }
     media = element('video', {
       // #t=0.001 makes every browser display the first frame before playing
-      src: `${url}#t=0.001`,
+      src: `${base.replace(/\/$/, '')}${url}#t=0.001`,
       ariaLabel: alt || title || 'Video loop',
       muted: true,
       loop: true,
@@ -59,8 +59,9 @@ function youtubePlayer({ id, isShort }) {
   });
 }
 
-// Takes images, mp4 videos and YouTube links out of their paragraph
-export const projectMedia = {
+// Takes images, mp4 videos and YouTube links out of their paragraph.
+// `base` is the folder the site is served from, added in front of the videos.
+export const projectMedia = (base) => ({
   name: 'project-media',
   paragraph(node, ctx) {
     const { children } = node;
@@ -89,7 +90,7 @@ export const projectMedia = {
 
       if (child.type === 'image') {
         flushText();
-        photos.push(polaroid(child));
+        photos.push(polaroid(child, base));
       } else if (video) {
         flushText();
         flushPhotos();
@@ -105,7 +106,7 @@ export const projectMedia = {
     const hasMedia = blocks.some((block) => block.type !== 'paragraph');
     if (hasMedia) ctx.replaceNode(node, blocks);
   },
-};
+});
 
 // :::split ... ::: -> a text and a polaroid side by side, in the order they are written
 export const splitBlocks = {

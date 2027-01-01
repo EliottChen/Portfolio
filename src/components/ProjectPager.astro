@@ -2,6 +2,7 @@
 // Triangles leading to the previous and next projects, fixed on the screen edges.
 // Each one takes the paper color of the section it leads to.
 import type { CollectionEntry } from 'astro:content';
+import { withBase } from '../url';
 
 interface Props {
   // Left out on the first and last projects
@@ -23,7 +24,7 @@ const links = [
       ({ project, rel, label, points }) =>
         project && (
           <a
-            href={`/projects/${project.id}`}
+            href={withBase(`/projects/${project.id}/`)}
             rel={rel}
             class={rel}
             data-section={project.data.section}
