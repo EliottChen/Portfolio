@@ -1,6 +1,6 @@
 ---
 title: "Floor is Lava"
-section: spare
+section: school project
 order: 1
 summary: "A simple 3D platformer I made to learn Unreal Engine."
 genre: "3D platformer"

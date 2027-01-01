@@ -93,6 +93,20 @@ Oui. `covers/` et `videos/` ne sont que des noms, tu peux créer les sous-dossie
 - `cover` doit être une image dans `src/` (imposé par Astro).
 - Le chemin d'une vidéo doit commencer par `/` (imposé par ce projet).
 
+### Quel format d'image ou de vidéo utiliser ?
+
+| Endroit | Format affiché | Taille conseillée |
+|---|---|---|
+| `:::split` ou deux images côte à côte | **4:3** paysage | 1200 × 900 |
+| Image ou mp4 seul dans le texte | aucun recadrage | 1600 px de large minimum pour une image |
+| `cover` et `coverVideo` | **4:3** sur l'accueil, **carré** sur la page projet | 1280 × 960, sujet au centre |
+
+- **Une image d'un autre format est recadrée au centre.** En 4:3, une capture 16:9 perd un quart de sa largeur : évite les textes près des bords, ou sors l'image du `:::split` pour l'afficher en entier.
+- **Pour les covers,** garde l'important dans le carré central.
+- **`cover` et `coverVideo` doivent avoir les mêmes proportions,** sinon l'image « saute » quand la vidéo démarre.
+
+Pour changer le format des splits et des images côte à côte, modifie `aspect-ratio: 4 / 3` dans `src/components/ProjectContent.astro`.
+
 ### Mon image ne s'affiche pas, pourquoi ?
 
 - **Le nom du fichier contient des espaces :** le markdown ne reconnaît plus l'image et affiche la ligne comme du texte. Renomme-le, par exemple `mon-image.jpg`.

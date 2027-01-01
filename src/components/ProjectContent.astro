@@ -89,13 +89,19 @@
   .photo-row {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-start;
     gap: 40px 56px;
   }
 
   .photo-row {
     align-items: stretch;
     gap: 32px;
+  }
+
+  .split-text {
+    text-align: justify;
+    /* Cuts long words, to avoid large gaps between words */
+    hyphens: auto;
   }
 
   .split > *,
