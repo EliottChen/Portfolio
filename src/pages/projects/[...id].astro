@@ -18,7 +18,7 @@ export async function getStaticPaths() {
 }
 
 const { project, previous, next } = Astro.props;
-const { title, summary, paper, cover, coverVideo, coverCaption } = project.data;
+const { title, summary, section, cover, coverVideo, coverCaption } = project.data;
 const { Content } = await render(project);
 ---
 
@@ -29,7 +29,7 @@ const { Content } = await render(project);
   <div class="container page">
     <SiteNav backLink />
 
-    <main style={`--paper: var(--paper-${paper})`}>
+    <main data-section={section}>
       <div class="top">
         <ProjectCard project={project} />
         <figure>

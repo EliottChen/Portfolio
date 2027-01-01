@@ -60,7 +60,7 @@
   }
 }
 
-/* One paper color per section, used by its sheet and its menu entry */
+/* One paper color per section, used by its sheet, its menu entry and its project pages */
 [data-section='projects'] { --paper: var(--paper-yellow); }
 [data-section='jams'] { --paper: var(--paper-pink); }
 [data-section='prototypes'] { --paper: var(--paper-blue); }

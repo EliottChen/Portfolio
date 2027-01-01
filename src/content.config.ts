@@ -24,7 +24,6 @@ const projects = defineCollection({
       coverCaption: z.string().optional(),
 
       // Card at the top of the project page. Empty fields are not displayed
-      paper: z.enum(['yellow', 'pink', 'blue', 'green']).default('yellow'),
       summary: z.string().optional(),
       year: textOrNumber,
       duration: textOrNumber,

@@ -140,7 +140,7 @@ Sobres, sur le même fond ligné que l'accueil. Aucune animation de vrac.
 - **Fiche** quadrillée à gauche : nom du projet, phrase de résumé, année, durée, moteur, rôle.
 - **Polaroïd** à droite : image ou courte boucle vidéo, légende facultative, incliné de 1°. Avec une vidéo, `cover` est sa première image : elle s'affiche pendant le chargement, puis la boucle démarre, muette. Avec `prefers-reduced-motion`, l'image reste seule.
 - Les séparateurs de la fiche tombent sur les lignes du quadrillage, et aucun carreau ne coupe les infos en leur milieu.
-- La couleur de la fiche se choisit projet par projet. **Par défaut : jaune.** Ce choix remplace la couleur de la section.
+- La fiche prend la couleur de la section du projet.
 
 ### Contenu
 
@@ -161,7 +161,6 @@ year: TODO
 duration: TODO
 engine: TODO
 role: TODO
-paper: yellow # yellow | pink | blue | green, defaults to yellow
 cover: ./cover.png # still image, or first frame of coverVideo
 coverVideo: /videos/haunt-out.mp4 # optional loop, stored in public/videos/
 coverCaption: Optional caption
