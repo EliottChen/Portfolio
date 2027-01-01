@@ -4,7 +4,7 @@
 export const sections = [
   { id: 'projects', menu: 'Projects', title: 'Released Games' },
   { id: 'jams', menu: 'Game Jams', title: 'Game Jams' },
-  { id: 'spare', menu: 'TODO', title: 'Personal Projects' },
+  { id: 'spare', menu: 'PersonalProjects', title: 'Personal Projects' },
   { id: 'prototypes', menu: 'Prototypes', title: 'School Projects' },
   { id: 'test', menu: 'test', title: 'test' },
 ] as const;
