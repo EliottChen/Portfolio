@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" font-family="Courier Prime, Courier New, monospace" fill="#1e212b">
+  <rect width="1200" height="470" fill="#fff"/>
+  <rect x="20" y="20" width="720" height="360" fill="#cdeec6"/>
+  <rect x="860" y="20" width="320" height="360" fill="#ffd2df"/>
+  <g font-size="24" font-weight="700">
+    <text x="44" y="60">DialecticCore: plain C++20</text>
+    <text x="884" y="60">One per engine</text>
+  </g>
+  <g fill="#fff" stroke="#1e212b" stroke-width="2">
+    <rect x="44" y="110" width="140" height="90"/><rect x="230" y="110" width="140" height="90"/>
+    <rect x="416" y="110" width="140" height="90"/><rect x="590" y="110" width="130" height="90"/>
+    <rect x="230" y="270" width="326" height="76"/>
+    <rect x="884" y="110" width="272" height="90"/><rect x="884" y="270" width="272" height="76"/>
+  </g>
+  <g font-size="22" font-weight="700" text-anchor="middle">
+    <text x="114" y="150">.swl</text><text x="300" y="150">Lexer</text><text x="486" y="150">Parser</text><text x="655" y="150">Program</text>
+    <text x="393" y="304">Diagnostics</text><text x="1020" y="150">Virtual machine</text><text x="1020" y="304">UI</text>
+  </g>
+  <g font-size="18" text-anchor="middle">
+    <text x="114" y="178">script</text><text x="300" y="178">to tokens</text><text x="486" y="178">one pass</text><text x="655" y="178">bytecode</text>
+    <text x="393" y="330">line, column, message</text><text x="1020" y="178">runs the instructions</text><text x="1020" y="330">listens to events</text>
+    <text x="800" y="140">.swlc</text><text x="800" y="184">binary</text>
+  </g>
+  <g stroke="#1e212b" stroke-width="3" fill="none">
+    <path d="M184 155h38M370 155h38M556 155h26M720 155h156M486 200v62M1020 200v62"/>
+  </g>
+  <g>
+    <path d="M230 155l-12-7v14zM416 155l-12-7v14zM590 155l-12-7v14zM884 155l-12-7v14zM486 270l-7-12h14zM1020 270l-7-12h14z"/>
+  </g>
+  <text x="20" y="428" font-size="20">Porting to a new engine means rewriting the pink side only, plus a reader for the binary file.</text>
+</svg>
