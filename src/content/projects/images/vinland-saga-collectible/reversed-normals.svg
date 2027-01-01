@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" font-family="Courier Prime, Courier New, monospace" fill="#1e212b">
+  <rect width="800" height="600" fill="#fff"/>
+  <rect x="16" y="16" width="768" height="256" fill="#ffd2df"/>
+  <text x="36" y="54" font-size="27" font-weight="700">Normals facing out</text>
+  <path d="M396.8 86.3A82 82 0 1 1 396.8 243.7" stroke="#7b7f8c" stroke-width="3" stroke-dasharray="7 7" fill="none"/>
+  <path d="M396.8 86.3A82 82 0 0 0 396.8 243.7" stroke="#1e212b" stroke-width="8" fill="none"/>
+  <path d="M501.8 194.8L510.2 197.8" stroke="#1c6fb8" stroke-width="3"/><path d="M520.5 201.6L508.3 203.0L512.1 192.7z" fill="#1c6fb8"/>
+  <path d="M456.8 243.8L460.6 252.0" stroke="#1c6fb8" stroke-width="3"/><path d="M465.2 262.0L455.6 254.3L465.6 249.7z" fill="#1c6fb8"/>
+  <path d="M383.2 243.8L379.4 252.0" stroke="#1c6fb8" stroke-width="3"/><path d="M374.8 262.0L374.4 249.7L384.4 254.3z" fill="#1c6fb8"/>
+  <path d="M338.2 194.8L329.8 197.8" stroke="#1c6fb8" stroke-width="3"/><path d="M319.5 201.6L327.9 192.7L331.7 203.0z" fill="#1c6fb8"/>
+  <path d="M397.5 81.0L395.2 72.3" stroke="#1c6fb8" stroke-width="3"/><path d="M392.3 61.6L400.5 70.8L389.8 73.7z" fill="#1c6fb8"/>
+  <path d="M498.8 128.2L507.0 124.4" stroke="#1c6fb8" stroke-width="3"/><path d="M517.0 119.8L509.3 129.4L504.7 119.4z" fill="#1c6fb8"/>
+  <g transform="translate(420 165) scale(1)" fill="#ffd84d" stroke="#1e212b" stroke-width="2" stroke-linejoin="round"><path d="M-6 12V-28L0 -42L6 -28V12z"/><path d="M-4 18H4V40H-4z"/><path d="M-16 12H16V18H-16z"/></g>
+  <path d="M130.0 165.0L319.0 165.0" stroke="#d6336c" stroke-width="3.5"/><path d="M334.0 165.0L319.0 172.5L319.0 157.5z" fill="#d6336c"/>
+  <path d="M130.0 165.0L331.2 126.1" stroke="#d6336c" stroke-width="3.5"/><path d="M345.9 123.3L332.6 133.5L329.8 118.8z" fill="#d6336c"/>
+  <path d="M102 156L130 145V185L102 174z" fill="#1e212b"/><rect x="44" y="141" width="60" height="48" rx="5" fill="#1e212b"/>
+  <text x="85" y="221" font-size="23" text-anchor="middle">Camera</text>
+  <text x="668" y="54" font-size="23" text-anchor="middle">What it sees</text>
+  <rect x="576" y="73" width="184" height="176" fill="#fff" stroke="#1e212b" stroke-width="3"/><circle cx="668" cy="161" r="72" fill="#1e212b"/>
+  <rect x="16" y="288" width="768" height="256" fill="#cdeec6"/>
+  <text x="36" y="326" font-size="27" font-weight="700">Reversed normals</text>
+  <path d="M396.8 358.3A82 82 0 0 0 396.8 515.7" stroke="#7b7f8c" stroke-width="3" stroke-dasharray="7 7" fill="none"/>
+  <path d="M396.8 358.3A82 82 0 1 1 396.8 515.7" stroke="#1e212b" stroke-width="8" fill="none"/>
+  <path d="M492.4 463.3L487.7 461.6" stroke="#1c6fb8" stroke-width="3"/><path d="M477.3 457.9L489.5 456.5L485.8 466.8z" fill="#1c6fb8"/>
+  <path d="M452.5 506.8L450.4 502.3" stroke="#1c6fb8" stroke-width="3"/><path d="M445.8 492.3L455.4 499.9L445.4 504.6z" fill="#1c6fb8"/>
+  <path d="M387.5 506.8L389.6 502.3" stroke="#1c6fb8" stroke-width="3"/><path d="M394.2 492.3L394.6 504.6L384.6 499.9z" fill="#1c6fb8"/>
+  <path d="M347.6 463.3L352.3 461.6" stroke="#1c6fb8" stroke-width="3"/><path d="M362.7 457.9L354.2 466.8L350.5 456.5z" fill="#1c6fb8"/>
+  <path d="M400.1 362.6L401.4 367.5" stroke="#1c6fb8" stroke-width="3"/><path d="M404.2 378.1L396.1 368.9L406.7 366.0z" fill="#1c6fb8"/>
+  <path d="M489.8 404.5L485.3 406.6" stroke="#1c6fb8" stroke-width="3"/><path d="M475.3 411.2L482.9 401.6L487.6 411.6z" fill="#1c6fb8"/>
+  <g transform="translate(420 437) scale(1)" fill="#ffd84d" stroke="#1e212b" stroke-width="2" stroke-linejoin="round"><path d="M-6 12V-28L0 -42L6 -28V12z"/><path d="M-4 18H4V40H-4z"/><path d="M-16 12H16V18H-16z"/></g>
+  <path d="M130.0 437.0L398.0 437.0" stroke="#d6336c" stroke-width="3.5"/><path d="M413.0 437.0L398.0 444.5L398.0 429.5z" fill="#d6336c"/>
+  <path d="M130.0 437.0L450.6 375.1" stroke="#d6336c" stroke-width="3.5"/><path d="M465.4 372.2L452.1 382.4L449.2 367.7z" fill="#d6336c"/>
+  <path d="M102 428L130 417V457L102 446z" fill="#1e212b"/><rect x="44" y="413" width="60" height="48" rx="5" fill="#1e212b"/>
+  <text x="85" y="493" font-size="23" text-anchor="middle">Camera</text>
+  <text x="668" y="326" font-size="23" text-anchor="middle">What it sees</text>
+  <rect x="576" y="345" width="184" height="176" fill="#fff" stroke="#1e212b" stroke-width="3"/><circle cx="668" cy="433" r="72" fill="#1e212b"/>
+  <g transform="translate(668 433) scale(1.15)" fill="#ffd84d" stroke="#1e212b" stroke-width="2" stroke-linejoin="round"><path d="M-6 12V-28L0 -42L6 -28V12z"/><path d="M-4 18H4V40H-4z"/><path d="M-16 12H16V18H-16z"/></g>
+  <g font-size="23"><path d="M36 572h44" stroke="#1e212b" stroke-width="8"/><text x="90" y="579">Drawn</text><path d="M190 572h44" stroke="#7b7f8c" stroke-width="3" stroke-dasharray="7 7"/><text x="244" y="579">Culled</text><path d="M360.0 572.0L393.0 572.0" stroke="#1c6fb8" stroke-width="3"/><path d="M404.0 572.0L393.0 577.5L393.0 566.5z" fill="#1c6fb8"/><text x="414" y="579">Normal</text><path d="M532.0 572.0L561.0 572.0" stroke="#d6336c" stroke-width="3.5"/><path d="M576.0 572.0L561.0 579.5L561.0 564.5z" fill="#d6336c"/><text x="586" y="579">Line of sight</text></g>
+</svg>

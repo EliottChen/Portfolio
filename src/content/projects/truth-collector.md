@@ -4,7 +4,7 @@ section: jams
 order: 1
 summary: "You play as the truth collector: guess if the person is lying on their tax declaration or not!"
 genre: "Strategy game"
-duration: "48 hours"
+duration: "48 hours (October 2025)"
 engine: "Godot"
 tools: "C#, Git"
 role: "Game designer, lead gameplay programmer"
