@@ -37,17 +37,19 @@ function polaroid({ url, alt, title }) {
   return element('figure', { className: ['photo-card'] }, [media, ...caption]);
 }
 
-// Returns the video id when a node is a bare YouTube address, otherwise undefined
-function youtubeId(node) {
+// Returns the video id and shape when a node is a bare YouTube address, otherwise undefined
+function youtubeVideo(node) {
   if (node.type !== 'link' || node.children[0]?.value !== node.url) return;
-  return node.url.match(
+  const id = node.url.match(
     /^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/,
   )?.[1];
+  return id && { id, isShort: node.url.includes('/shorts/') };
 }
 
-function youtubePlayer(id) {
+function youtubePlayer({ id, isShort }) {
   return element('iframe', {
-    className: ['youtube'],
+    // Shorts are vertical videos
+    className: isShort ? ['youtube', 'youtube-short'] : ['youtube'],
     src: `https://www.youtube-nocookie.com/embed/${id}`,
     title: 'YouTube video player',
     loading: 'lazy',
@@ -83,15 +85,15 @@ export const projectMedia = {
       const aloneOnLine =
         (!before || before.type === 'break' || /\n\s*$/.test(before.value ?? '')) &&
         (!after || after.type === 'break' || /^\s*\n/.test(after.value ?? ''));
-      const videoId = aloneOnLine && youtubeId(child);
+      const video = aloneOnLine && youtubeVideo(child);
 
       if (child.type === 'image') {
         flushText();
         photos.push(polaroid(child));
-      } else if (videoId) {
+      } else if (video) {
         flushText();
         flushPhotos();
-        blocks.push(youtubePlayer(videoId));
+        blocks.push(youtubePlayer(video));
       } else if (!(photos.length && isBlank(child))) {
         flushPhotos();
         text.push(child);

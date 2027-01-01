@@ -25,9 +25,12 @@ const projects = defineCollection({
 
       // Card at the top of the project page. Empty fields are not displayed
       summary: z.string().optional(),
+      genre: textOrNumber,
       year: textOrNumber,
       duration: textOrNumber,
       engine: textOrNumber,
+      // Languages, software and plugins used besides the engine
+      tools: textOrNumber,
       role: textOrNumber,
     }),
 });

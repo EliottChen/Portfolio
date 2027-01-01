@@ -11,7 +11,7 @@ import { mailsubject } from '../variables';
 const projects = await getSortedProjects();
 ---
 
-<BaseLayout title="Eliott Chen, Gameplay Programmer" description="TODO: page description">
+<BaseLayout title="Eliott Chen, Gameplay Programmer" description="Gameplay Programmer & Game Designer specializing in rapid 3C prototyping and gameplay experimentation.">
   <header class="ruled">
     <div class="container">
       <SiteNav />
@@ -24,6 +24,7 @@ const projects = await getSortedProjects();
           <!-- TODO: link to the resume -->
           <li><a href="#TODO-resume">Resume</a></li>
           <li><a href="https://github.com/EliottChen">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/eliott-tan/">LinkedIn</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </div>
@@ -43,8 +44,17 @@ const projects = await getSortedProjects();
 
     <section class="contact ruled" id="contact" aria-labelledby="contact-title">
       <div class="container">
+        <h2>About me</h2>
+        <p>
+          I’m Eliott Chen, a Gameplay Programmer & Game Designer specializing in rapid 3C prototyping
+          and gameplay experimentation. I have a strong interest in Level Design, which I believe is
+          essential to bringing a game’s mechanics and features to life.
+        </p>
+
         <h2 id="contact-title">Contact</h2>
-        <p>TODO: one short sentence.</p>
+        <p>
+          Currently seeking a final-year internship, an apprenticeship, or a part-time position.
+        </p>
         <p><a href={`mailto:${email}?subject=${mailsubject}`}>{email}</a></p>
       </div>
     </section>
@@ -110,5 +120,9 @@ const projects = await getSortedProjects();
   .contact h2 {
     font-size: 2rem;
     line-height: calc(2 * var(--desk-step));
+  }
+
+  .contact p + h2 {
+    margin-top: var(--desk-step);
   }
 </style>

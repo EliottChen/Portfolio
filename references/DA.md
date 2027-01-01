@@ -157,9 +157,11 @@ Sobres, sur le même fond ligné que l'accueil. Aucune animation de vrac.
 title: Haunt Out
 section: projects
 summary: One sentence that sums up the game.
+genre: TODO
 year: TODO
 duration: TODO
 engine: TODO
+tools: TODO # languages, software and plugins
 role: TODO
 cover: ./cover.png # still image, or first frame of coverVideo
 coverVideo: /videos/haunt-out.mp4 # optional loop, stored in public/videos/
@@ -187,7 +189,7 @@ https://www.youtube.com/watch?v=VIDEO_ID
 - **`:::split` met un texte et un média côte à côte.** L'ordre d'écriture décide du côté : texte puis média = texte à gauche ; média puis texte = média à gauche. Un seul média par bloc. Sur mobile, les éléments s'empilent dans l'ordre d'écriture.
 - Hors d'un bloc `:::split`, tout s'affiche en pleine largeur, de haut en bas.
 - Deux médias dans le même paragraphe s'affichent côte à côte.
-- Un lien YouTube seul sur sa ligne devient un lecteur.
+- Un lien YouTube seul sur sa ligne devient un lecteur, vertical si c'est un Short (`/shorts/`).
 - Les images sont rangées à côté du fichier markdown. Les mp4 vont dans `public/videos/` et s'écrivent `/videos/nom.mp4`, car Astro traiterait un chemin relatif comme une image à optimiser.
 - Mise en œuvre conseillée : garder des fichiers `.md` (compatibles avec Obsidian), avec `remark-directive` et un petit plugin remark commenté. Vérifier d'abord dans la documentation que la version d'Astro installée le permet, sinon proposer l'équivalent le plus simple.
 - Le code, les listes et les citations du markdown doivent aussi être stylés.

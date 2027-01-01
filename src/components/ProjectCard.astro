@@ -7,12 +7,14 @@ interface Props {
   project: CollectionEntry<'projects'>;
 }
 
-const { title, summary, year, duration, engine, role } = Astro.props.project.data;
+const { title, summary, genre, year, duration, engine, tools, role } = Astro.props.project.data;
 
 const facts = [
+  { label: 'Genre', value: genre },
   { label: 'Year', value: year },
   { label: 'Duration', value: duration },
   { label: 'Engine', value: engine },
+  { label: 'Tools', value: tools },
   { label: 'Role', value: role },
 ].filter((fact) => fact.value);
 ---
