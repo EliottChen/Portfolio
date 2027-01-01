@@ -1,6 +1,6 @@
 ---
 title: "Gravity Platformer"
-section: spare
+section: personal
 order: 3
 summary: "A prototype replacing the jumping mechanics by setting a new gravity direction."
 duration: "12 hours on a weekend"

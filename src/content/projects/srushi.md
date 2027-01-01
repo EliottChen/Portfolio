@@ -1,6 +1,6 @@
 ---
 title: "Srushi"
-section: projects
+section: school
 order: 6
 summary: "You’re in a sushi restaurant where the sushi are trying to escape from your plate! Fortunately, you have special tiles that let you redirect the sushi to safety."
 genre: "Puzzle game"

@@ -1,6 +1,6 @@
 ---
 title: "The Eldritch Crown"
-section: projects
+section: released
 order: 2
 summary: "Working experience at Pecking Crow Studio. Contributed as a developer integrator and pixel artist, with a little concept artist experience."
 duration: "2 months"

@@ -155,7 +155,7 @@ Sobres, sur le même fond ligné que l'accueil. Aucune animation de vrac.
 ```md
 ---
 title: Haunt Out
-section: projects
+section: released
 summary: One sentence that sums up the game.
 genre: TODO
 year: TODO

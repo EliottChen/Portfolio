@@ -1,7 +1,7 @@
 ---
 title: "Solastra"
-section: projects
-order: 4
+section: school
+order: 2
 summary: "You play as Solastra, a sun warrior on a quest to restore the sun temples scattered across arid, Maghreb-inspired lands."
 genre: "Platformer"
 year: 2024

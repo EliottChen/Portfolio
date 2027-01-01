@@ -3,12 +3,18 @@
 interface Props {
   id: string;
   title: string;
+  width: 'half' | 'full';
 }
 
-const { id, title } = Astro.props;
+const { id, title, width } = Astro.props;
 ---
 
-<section class="sheet squared" id={id} data-section={id} aria-labelledby={`${id}-title`}>
+<section
+  class:list={['sheet', 'squared', width]}
+  id={id}
+  data-section={id}
+  aria-labelledby={`${id}-title`}
+>
   <h2 id={`${id}-title`}>{title}</h2>
   <slot />
 </section>
@@ -18,6 +24,11 @@ const { id, title } = Astro.props;
     min-width: 0;
     padding: var(--sheet-padding);
     box-shadow: var(--shadow-sheet);
+  }
+
+  /* From the first to the last column: no effect on mobile, which has only one */
+  .full {
+    grid-column: 1 / -1;
   }
 
   h2 {

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { sections } from '../sections';
 
 interface Props {
   title: string;
@@ -7,6 +8,12 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+
+// Gives its paper color to every element with a data-section attribute:
+// sheets, menu entries, project pages and triangles
+const sectionColors = sections
+  .map(({ id, color }) => `[data-section='${id}'] { --paper: var(--paper-${color}); }`)
+  .join('\n');
 ---
 
 <!doctype html>
@@ -18,6 +25,7 @@ const { title, description } = Astro.props;
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <style is:inline set:html={sectionColors}></style>
     <!-- Runs before the first paint, so polaroids never flash in their tidy position -->
     <script is:inline>
       document.documentElement.classList.add('js');

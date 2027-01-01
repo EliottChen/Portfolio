@@ -1,6 +1,6 @@
 ---
 title: "Lost Dog Adventure"
-section: spare
+section: personal
 order: 4
 summary: "Adventure game prototype where you play as an abandoned dog, a personal project developed alongside my studies in collaboration with a Game Designer teammate."
 genre: "Adventure game"

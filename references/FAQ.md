@@ -63,8 +63,12 @@ Dans `src/sections.ts` :
 - `id` : la valeur à écrire dans `section`
 - `menu` : le nom dans le menu
 - `title` : le titre sur la feuille de l'accueil
+- `width` : `'half'` (demi-largeur) ou `'full'` (toute la largeur), sans effet sur mobile
+- `color` : la couleur, `'yellow'`, `'pink'`, `'blue'`, `'green'` ou `'purple'`
 
-Pour une nouvelle section, ajoute aussi sa couleur à la fin de `src/styles/settings.css`. Avant d'en supprimer une, vérifie qu'aucun projet ne l'utilise, sinon le build échoue.
+Tout se change librement, sauf l'`id` : **si tu changes un `id`**, change aussi `section` dans chaque projet concerné.
+
+Avant d'en supprimer une, vérifie qu'aucun projet ne l'utilise, sinon le build échoue.
 
 ---
 
@@ -187,7 +191,9 @@ Le texte, sur un ou plusieurs paragraphes.
 
 ### Comment changer la couleur d'une section ?
 
-À la fin de `src/styles/settings.css`. Le changement s'applique partout : accueil, menu, fiche du projet, titres et flèches. Les couleurs disponibles (`--paper-yellow`, etc.) sont au début du même fichier.
+Change `color` dans `src/sections.ts`. Le changement s'applique partout : accueil, menu, fiche du projet, titres et flèches.
+
+Pour modifier une teinte, change `--paper-yellow`, etc. au début de `src/styles/settings.css`. Pour en créer une, ajoute par exemple `--paper-orange: #ffd9b0;` au même endroit, puis `'orange'` à la liste des couleurs à la fin de `src/sections.ts`.
 
 ### Comment régler les flèches précédent / suivant ?
 
@@ -231,8 +237,8 @@ npx astro preferences disable devToolbar
 | Le contenu d'un projet | `src/content/projects/*.md` |
 | L'intro, « About me », le contact | `src/pages/index.astro` |
 | L'email | `src/variables.ts` |
-| Les sections et le menu | `src/sections.ts` |
-| Les couleurs, polices et espacements | `src/styles/settings.css` |
+| Les sections, leur couleur et le menu | `src/sections.ts` |
+| Les teintes, polices et espacements | `src/styles/settings.css` |
 | La structure d'une page projet | `src/pages/projects/[...id].astro` |
 | La fiche colorée (année, moteur...) | `src/components/ProjectCard.astro` |
 | Le style du texte, des images et de YouTube | `src/components/ProjectContent.astro` |

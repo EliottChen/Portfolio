@@ -1,7 +1,7 @@
 ---
 title: "Galactic Blitz"
-section: prototypes
-order: 1
+section: school
+order: 7
 summary: "Chase down your rival on a rainbow track and shoot to take the lead."
 genre: "One-button game"
 year: 2023

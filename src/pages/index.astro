@@ -34,8 +34,8 @@ const projects = await getSortedProjects();
   <main>
     <div class="container sheets">
       {
-        sections.map(({ id, title }) => (
-          <Sheet id={id} title={title}>
+        sections.map(({ id, title, width }) => (
+          <Sheet id={id} title={title} width={width}>
             <PolaroidGrid projects={projects.filter((project) => project.data.section === id)} />
           </Sheet>
         ))

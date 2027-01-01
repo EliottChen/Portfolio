@@ -1,7 +1,7 @@
 ---
 title: "Magnetoban"
-section: prototypes
-order: 3
+section: school
+order: 9
 summary: "You play as Roboban, a small robot tasked with organizing metal crates in a warehouse."
 genre: "Sokoban"
 year: 2023

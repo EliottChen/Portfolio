@@ -1,7 +1,7 @@
 ---
 title: "Let's Cook"
-section: projects
-order: 7
+section: school
+order: 11
 summary: "In Let’s Cook, the player is transported into a world inspired by Alice in Wonderland, where they manage a small restaurant serving hungry customers looking to satisfy their appetites."
 genre: "F2P"
 year: 2024

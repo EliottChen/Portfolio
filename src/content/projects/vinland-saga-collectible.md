@@ -1,6 +1,6 @@
 ---
 title: "Vinland Saga inspired collectible"
-section: spare
+section: personal
 order: 2
 summary: "Simple VFX made on the theme of Vinland Saga."
 # duration: "12 hours on a weekend"

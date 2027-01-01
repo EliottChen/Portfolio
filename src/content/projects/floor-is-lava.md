@@ -1,7 +1,7 @@
 ---
 title: "Floor is Lava"
-section: school project
-order: 1
+section: school
+order: 5
 summary: "A simple 3D platformer I made to learn Unreal Engine."
 genre: "3D platformer"
 year: "2024 - 2025"

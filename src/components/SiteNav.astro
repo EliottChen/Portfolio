@@ -11,7 +11,7 @@ const { backLink = false } = Astro.props;
 ---
 
 <nav aria-label="Main">
-  {backLink && <a class="back" href="/#projects">← All projects</a>}
+  {backLink && <a class="back" href={`/#${sections[0].id}`}>← All projects</a>}
   <ul role="list">
     {
       sections.map(({ id, menu }) => (

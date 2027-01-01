@@ -1,7 +1,7 @@
 ---
 title: "The Unseelie Court"
-section: projects
-order: 3
+section: school
+order: 1
 summary: "Explore the Unseelie Court, a place where time is reversed, and solve time-related puzzles."
 genre: "Adventure game"
 year: 2025

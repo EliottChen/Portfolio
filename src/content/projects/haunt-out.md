@@ -1,6 +1,6 @@
 ---
 title: "Haunt Out"
-section: projects
+section: released
 order: 1
 summary: "TODO: one sentence that sums up the game."
 year: TODO

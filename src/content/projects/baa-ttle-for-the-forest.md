@@ -1,6 +1,6 @@
 ---
 title: "BAA-ttle for the Forest"
-section: projects
+section: school
 order: 5
 summary: "BAA-ttle for the Forest is a Nintendo Switch tower defense I worked on during my studies. This is my first ever console game."
 year: 2024

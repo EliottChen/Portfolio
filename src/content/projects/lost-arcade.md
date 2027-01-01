@@ -1,7 +1,7 @@
 ---
 title: "Lost Arcade"
-section: prototypes
-order: 2
+section: school
+order: 10
 summary: "Play as a spirit and face off against a ghost in a haunted arcade room. Use your ability to slow down time for a short moment to navigate your way toward the ghost."
 genre: "Shoot 'em up"
 year: "2022 - 2023"

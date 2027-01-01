@@ -14,7 +14,7 @@
   --desk-line: #dbe6f0;
   --desk-step: 32px;
 
-  /* Sticky-note paper colors */
+  /* Sticky-note paper colors, given to each section in src/sections.ts */
   --paper-yellow: #fff0a3;
   --paper-pink: #ffd2df;
   --paper-blue: #c9e8fb;
@@ -59,10 +59,3 @@
     --scatter-scale: 0.3;
   }
 }
-
-/* One paper color per section, used by its sheet, its menu entry and its project pages */
-[data-section='projects'] { --paper: var(--paper-yellow); }
-[data-section='jams'] { --paper: var(--paper-pink); }
-[data-section='prototypes'] { --paper: var(--paper-blue); }
-[data-section='spare'] { --paper: var(--paper-green); }
-[data-section='test'] { --paper: var(--paper-purple); }
