@@ -1,6 +1,8 @@
 ---
 title: "Haunt Out"
 section: released
+# Remove this line to publish the page
+draft: true
 order: 1
 summary: "TODO: one sentence that sums up the game."
 year: TODO

@@ -15,6 +15,8 @@ const projects = defineCollection({
       section: z.enum(sectionIds),
       // Position inside the section, lowest first
       order: z.number().default(100),
+      // true = visible with "astro dev" only, left out of the published site
+      draft: z.boolean().default(false),
 
       // Polaroid, on the home page and at the top of the project page
       // Still image, or first frame of coverVideo. Path relative to the markdown file
